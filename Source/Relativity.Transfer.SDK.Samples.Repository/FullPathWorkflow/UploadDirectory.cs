@@ -42,7 +42,7 @@ internal class UploadDirectory : ISample
             ? _pathExtension.GetDefaultRemoteDirectoryPathForUpload(configuration.Common)
             : new DirectoryPath(configuration.UploadDirectory.Destination);
         var authenticationProvider = _relativityAuthenticationProviderFactory.Create(configuration.Common);
-        // This is transfer options object which is not necessary if you do not need change default parameters.
+        // This is a transfer options object which is not necessary if you do not need to change default parameters.
         var uploadDirectoryOptions = new UploadDirectoryOptions()
         {
             MaximumSpeed = default,
@@ -63,7 +63,7 @@ internal class UploadDirectory : ISample
 
         var result = await transferClient
             .UploadDirectoryAsync(jobId, source, destination, uploadDirectoryOptions, progressHandler, token)
-            // If you do not need pass transfer options you can invoke this method like this:
+            // If you do not need to pass transfer options you can invoke this method like this:
             //.UploadDirectoryAsync(jobId, source, destination, progressHandler, token)
             .ConfigureAwait(false);
 
