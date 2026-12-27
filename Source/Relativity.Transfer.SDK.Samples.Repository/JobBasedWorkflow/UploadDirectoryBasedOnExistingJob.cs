@@ -48,7 +48,7 @@ internal class UploadDirectoryBasedOnExistingJob : ISample
 		var secondSource = new DirectoryPath(configuration.UploadDirectoryBasedOnExistingJob.SecondSource);
 		var authenticationProvider = _relativityAuthenticationProviderFactory.Create(configuration.Common);
 		var jobBuilder = new TransferJobBuilder(authenticationProvider);
-        // This is transfer options object which is not necessary if you do not need change default parameters.
+        // This is a transfer options object which is not necessary if you do not need to change default parameters.
         var firstUploadDirectoryOptions = new UploadDirectoryOptions()
         {
             MaximumSpeed = default,
@@ -72,7 +72,7 @@ internal class UploadDirectoryBasedOnExistingJob : ISample
 
 		var firstResult = await transferClient
 			.UploadDirectoryAsync(firstJobId, firstSource, firstUploadDirectoryOptions, progressHandler, token)
-            // If you do not need pass transfer options you can invoke this method like this:
+            // If you do not need to pass transfer options you can invoke this method like this:
             //.UploadDirectoryAsync(firstJobId, firstSource, progressHandler, token)
             .ConfigureAwait(false);
 
@@ -80,7 +80,7 @@ internal class UploadDirectoryBasedOnExistingJob : ISample
 
 		await RegisterUploadJobFromExistingJobAsync(jobBuilder, secondJobId, firstJobId).ConfigureAwait(false);
 
-        // This is transfer options object which is not necessary if you do not need change default parameters.
+        // This is a transfer options object which is not necessary if you do not need to change default parameters.
         var secondUploadDirectoryOptions = new UploadDirectoryOptions()
         {
             MaximumSpeed = default,
@@ -90,7 +90,7 @@ internal class UploadDirectoryBasedOnExistingJob : ISample
         
 		var secondResult = await transferClient
 			.UploadDirectoryAsync(secondJobId, secondSource, secondUploadDirectoryOptions, progressHandler, token)
-            // If you do not need pass transfer options you can invoke this method like this:
+            // If you do not need to pass transfer options you can invoke this method like this:
             //.UploadDirectoryAsync(secondJobId, secondSource, progressHandler, token)
             .ConfigureAwait(false);
 
